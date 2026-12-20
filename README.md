@@ -4,12 +4,19 @@ A simple, private calendar for planning daily tasks, organizing your schedule, a
 
 ## Get started
 
-| Version | How to use |
-| --- | --- |
-| **Website** | [Open Task Focus Calendar](https://cyberload27.github.io/task-focus-calendar/) |
-| **Offline HTML** | [Download the standalone HTML](https://github.com/cyberload27/task-focus-calendar/blob/main/Task-Focus-Calendar-v6.3.html) — click **Download raw file**, then open the downloaded file in your browser. |
+### Online version
 
-Both versions contain the same features. No accounts, installation, or server setup required for the offline copy.
+1. Open the [Task Focus Calendar website](https://cyberload27.github.io/task-focus-calendar/).
+2. Select a day, add your tasks, and mark them complete as you go.
+
+No downloads, installation, or account required.
+
+### Offline HTML version
+
+1. Open the [standalone HTML file](https://github.com/cyberload27/task-focus-calendar/blob/main/Task-Focus-Calendar-v6.3.html) and click **Download raw file**.
+2. Open the downloaded HTML file in your preferred browser and start planning.
+
+The offline version works without an internet connection and has the same features as the website.
 
 ## Features
 
@@ -19,9 +26,12 @@ Both versions contain the same features. No accounts, installation, or server se
 - Choose light, soft gray, or dark themes.
 - Export and restore a JSON backup.
 
-## Your data
+## Your data and privacy
 
-Tasks, settings, and notes are stored in your browser using local storage. They are not sent to a server. The online and offline copies have separate browser storage; use Backup and Restore to transfer your data or keep a copy before clearing your browser data. Local-file storage behavior can vary between browsers.
+- **Online:** Your tasks, notes, categories, completion history, and settings are saved locally in your browser using `localStorage`, not cookies. The application does not send calendar data to a server or store it in a remote database. GitHub Pages serves the website and may process ordinary website access information, such as your IP address.
+- **Offline:** The downloaded HTML runs entirely on your device. Your calendar data is also saved locally through your browser's `localStorage`. No internet connection or remote server is needed.
+
+Online and offline storage are separate. Browser storage may vary for local files, and clearing browser data can remove saved entries. Use **Backup** and **Restore** to keep a local JSON backup or transfer your calendar between versions, browsers, and devices.
 
 **Current version:** 6.3
 
