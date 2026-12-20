@@ -419,7 +419,7 @@ h1,h2,h3,.metric strong,.day-number,.ring b{font-family:"Segoe UI Variable Displ
 <section><b>Appearance</b><label>Theme<select id="theme"><option value="fog">Soft gray</option><option value="light">Light</option><option value="night">Dark</option></select></label><label>Accent color<select id="accent"><option value="blue">Ocean blue</option><option value="iris">Iris purple</option><option value="pine">Pine green</option><option value="clay">Terracotta</option></select></label>
 
 </section><section><b>Day colors</b><div class="key" id="key"></div><p>Backup saves a copy of your calendar. Restore loads a previous copy.</p>
-<p>Back up before moving the file or clearing browser data.</p></section><footer class="version-footer"><span>Task Focus Calendar</span><strong>Version 6.3</strong></footer></div></dialog>
+<p>Back up before moving the file or clearing browser data.</p></section><section><b>Clear calendar data</b><p>Remove all tasks, notes, categories and settings saved for this calendar in this browser.</p><button class="btn danger" id="clear-data" type="button">Clear all data</button></section><footer class="version-footer"><span>Task Focus Calendar</span><strong>Version 6.4</strong></footer></div></dialog>
 <aside class="card planner" id="planner">
 <div class="planner-top">
 <div class="planner-heading"><div><div class="year" id="day-context"></div><h2 id="selected-heading"></h2></div>
@@ -445,6 +445,11 @@ h1,h2,h3,.metric strong,.day-number,.ring b{font-family:"Segoe UI Variable Displ
   <div class="modal-head"><h2 id="delete-heading">Delete task?</h2><button class="nav-btn" type="button" id="delete-close" aria-label="Close confirmation">×</button></div>
   <div class="modal-content"><p id="delete-description">Are you sure you want to delete <strong id="delete-name"></strong>? This cannot be undone.</p></div>
   <div class="modal-footer"><button class="btn" type="button" id="delete-cancel" autofocus>Cancel</button><button class="btn primary confirm-danger" type="button" id="delete-accept">Delete task</button></div>
+</dialog>
+<dialog id="clear-confirm" aria-labelledby="clear-heading" aria-describedby="clear-description">
+<div class="modal-head"><h2 id="clear-heading">Clear all calendar data?</h2><button class="nav-btn" type="button" id="clear-close" aria-label="Close confirmation">×</button></div>
+<div class="modal-content"><p id="clear-description">This permanently removes all tasks, notes, categories, and settings saved for this calendar in this browser. Download a backup first if you may want them back.</p><p id="clear-error" class="error-message" role="alert"></p></div>
+<div class="modal-footer"><button class="btn" type="button" id="clear-cancel" autofocus>Cancel</button><button class="btn danger" type="button" id="clear-accept">Clear all data</button></div>
 </dialog>
 <script>
 'use strict';
@@ -650,6 +655,15 @@ $('delete-accept').onclick=()=>{
  const {date,id}=pendingDelete;const d=editDay(date);
  d.tasks=d.tasks.filter(t=>t.id!==id);d.custom=true;save();pendingDelete=null;
  $('delete-confirm').close();if($('task-dialog').open&&editId===id)$('task-dialog').close();renderAll();notify('Task deleted');
+};
+$('clear-data').onclick=()=>{$('clear-error').textContent='';$('clear-confirm').showModal();$('clear-cancel').focus()};
+$('clear-cancel').onclick=$('clear-close').onclick=()=>$('clear-confirm').close();
+$('clear-accept').onclick=()=>{
+ try {
+  localStorage.removeItem(KEY);
+  if(localStorage.getItem(KEY)!==null)throw new Error('Storage was not cleared');
+  location.reload();
+ } catch(e) { $('clear-error').textContent='Could not clear the saved data. Check your browser storage settings and try again.'; }
 };
 $('notes').addEventListener('input',e=>{editDay().notes=e.target.value;save()});
 $('prev-btn').onclick=()=>selectDay(addDays(state.selected,-1));$('next-btn').onclick=()=>selectDay(addDays(state.selected,1));
